@@ -1,8 +1,9 @@
-package main
+package main  //要明白一个知识点，go语言里面一个main函数实际上就是一个goroutine，goroutine指的是一个超轻量级线程
 
 import (
 	"fmt"
-	"sync"
+	"sync"  //sync是Go标准库中提供并发同步原语的核心包
+			//当多个goroutine同时访问共享资源时，需要sync包来：①等待goroutine完成 ②保护共享数据 ③控制并发访问
 	"time"
 )
 
@@ -35,7 +36,8 @@ func waitGroupBasic() {
 			defer wg.Done() // 完成时计数器-1
 
 			fmt.Printf("Goroutine %d 开始工作\n", id)
-			time.Sleep(time.Second * time.Duration(id))
+			time.Sleep(time.Second * time.Duration(id))      //time.Sleep()函数的作用是：暂停当前goroutine的执行，类似于“睡觉”
+															 //time.Second * time.Duration(id)：将整数 id 转换为时间类型，然后乘以1秒，得到 id 秒的休眠时间
 			fmt.Printf("Goroutine %d 完成工作\n", id)
 		}(i)
 	}
@@ -90,6 +92,9 @@ func waitGroupErrors() {
 
 // ==================== 3. 没有Mutex的问题 ====================
 
+//这里用wg的原因是防止因为主goroutine不等待，而立即执行打印，1000个子goroutine还没来得及执行就结束了
+
+
 func withoutMutex() {
 	fmt.Println("========== 3. 没有Mutex的问题（竞态条件）==========")
 
@@ -105,7 +110,7 @@ func withoutMutex() {
 		}()
 	}
 
-	wg.Wait()
+	wg.Wait()      
 	fmt.Printf("期望值: 1000\n")
 	fmt.Printf("实际值: %d （通常小于1000，因为竞态）\n", counter)
 

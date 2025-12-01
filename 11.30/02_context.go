@@ -55,6 +55,7 @@ func withCancelDemo() {
 
 	// 创建可取消的Context
 	ctx, cancel := context.WithCancel(context.Background())
+	//context.WithCancel(context.Background())可以返回两个东西(newCtx, cancelFunc)
 	defer cancel() // 确保资源释放
 
 	// 启动工作goroutine
