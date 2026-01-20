@@ -29,7 +29,8 @@ func main() {
 		i := 0
 		for {
 			time.Sleep(500 * time.Millisecond)
-			realCh <- i
+			real
+			Ch <- i
 			i++
 		}
 	}()
